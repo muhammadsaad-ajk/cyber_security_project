@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Encryption</title>
+    <style>
+        body { font-family: sans-serif; background: #eef2f5; display: flex; justify-content: center; align-items: center; min-height: 100vh; margin: 0; }
+        .container { background: white; padding: 2rem; border-radius: 15px; box-shadow: 0 10px 25px rgba(0,0,0,0.1); width: 500px; }
+        h2 { color: #333; display: flex; align-items: center; gap: 10px; }
+        textarea { width: 100%; height: 100px; padding: 10px; border: 1px solid #ddd; border-radius: 5px; margin-bottom: 15px; box-sizing: border-box;}
+        .file-box { border: 2px dashed #3b82f6; padding: 20px; text-align: center; border-radius: 10px; background: #f8faff; color: #555; margin-bottom: 15px; cursor: pointer;}
+        .controls { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; }
+        .btn { padding: 10px 20px; border: none; border-radius: 5px; color: white; cursor: pointer; font-weight: bold; }
+        .btn-encrypt { background: #2563eb; }
+        .btn-decrypt { background: #0ea5e9; }
+        .result-box { background: #1e293b; color: #00ff00; padding: 15px; border-radius: 5px; word-break: break-all; font-family: monospace; font-size: 0.9rem; margin-top: 20px; display: block;}
+        a { text-decoration: none; color: #2563eb; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>🔒 File Encryption Tool</h2>
+    <p style="color: #666; font-size: 0.9rem;">Secure AES & RSA Cryptography</p>
+
+    <form action="/" method="POST" enctype="multipart/form-data">
+        
+        <label><b>Input Text</b></label>
+        <textarea name="text" placeholder="Type secret message here..."></textarea>
+
+        <label><b>Or Drag & Drop a File</b></label>
+        <div class="file-box">
+            <input type="file" name="file">
+        </div>
+
+        <div class="controls">
+            <div>
+                <input type="radio" name="method" value="AES" checked> <b>AES</b>
+                <input type="radio" name="method" value="RSA"> <b>RSA</b>
+            </div>
+        </div>
+
+        <button type="submit" name="action" value="encrypt" class="btn btn-encrypt">Encrypt</button>
+        <button type="submit" name="action" value="decrypt" class="btn btn-decrypt">Decrypt</button>
+    </form>
+
+    {% if result %}
+    <div class="result-box">
+        <strong>Result:</strong><br>
+        {{ result }}
+    </div>
+    {% endif %}
+
+    {% if file_url %}
+    <div style="margin-top: 15px; text-align: center;">
+        <a href="{{ file_url }}" class="btn btn-encrypt">Download Processed File</a>
+    </div>
+    {% endif %}
+
+</div>
+
+</body>
+</html>
